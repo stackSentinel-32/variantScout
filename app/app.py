@@ -19,18 +19,19 @@ import requests
 from scipy.stats import spearmanr
 import streamlit as st
 
-ROOT = Path(__file__).resolve().parents[1]
+APP_DIR = Path(__file__).resolve().parent
+ROOT = APP_DIR.parent
 SRC_DIR = ROOT / "src"
-for path_entry in (str(ROOT), str(SRC_DIR)):
+for path_entry in (str(APP_DIR), str(SRC_DIR)):
     if path_entry not in sys.path:
         sys.path.insert(0, path_entry)
 
-from app.components.charts import (
+from components.charts import (
     make_combinatorial_scatter,
     make_feature_attribution_chart,
     make_interactive_heatmap,
 )
-from app.components.viewer_3d import render_3d_tab
+from components.viewer_3d import render_3d_tab
 from variantscout.cache_io import atomic_output
 from variantscout.data import (
     APP_CACHE_DIR,

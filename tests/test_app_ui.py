@@ -19,6 +19,13 @@ SYNTHETIC_PDB = (
 )
 
 
+def test_app_entrypoint_from_file_runs_without_import_shadowing():
+    """Verify running app/app.py directly (as `streamlit run app/app.py` does) loads cleanly."""
+    ui = AppTest.from_file(str(app.ROOT / "app" / "app.py"), default_timeout=30).run()
+    assert not ui.exception
+    assert any("VariantScout" in t.value for t in ui.title)
+
+
 def test_3d_viewer_preserves_sidechains_across_color_modes():
     html_plddt = render_3d_structure(
         pdb_text=SYNTHETIC_PDB,
