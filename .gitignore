@@ -1,25 +1,31 @@
-# Virtual Environment
+# Virtual environments
 .venv/
 venv/
 env/
 
-# Python cache
+# Python caches & build artifacts
 __pycache__/
 *.py[cod]
 *$py.class
-*.ipynb_checkpoints
+*.egg-info/
 .pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
 
-# Large Data & Model Weights (avoid bloating Git)
+# Large benchmark datasets, local caches & isolated runs
 data/raw/
-data/processed/*
-!data/processed/baseline_models.pkl
+data/processed/
+results/runs/
 *.pt
 *.bin
 *.onnx
 *.npy
+*.npz
+*.parquet
+*.pkl
 
 # OS files
 .DS_Store
 Thumbs.db
-results/runs/

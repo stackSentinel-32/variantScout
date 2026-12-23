@@ -1,56 +1,66 @@
-from pathlib import Path
-import pytest
+"""Unit tests for MSA parsing, frequencies, log-odds, and gap-aware Neff."""
+
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
-import pandas as pd
+import pytest
 
-from src.data import ROOT, load_reference
-from src.msa import load_msa, frequencies, compute_neff
+from variantscout.msa import compute_neff, estimate_neff, evo_scores, frequencies, parse_msa, site_entropy
 
 
-@pytest.mark.integration
-def test_msa_loading_and_frequencies():
-    """Verify MSA parsing and regularized frequency computation."""
-    msa_path = ROOT / "data" / "raw" / "msa" / "DMS_msa_files" / "BLAT_ECOLX_full_11-26-2021_b02.a2m"
-    if not msa_path.exists():
-        pytest.skip("TEM-1 MSA file not found locally")
+def test_parse_msa_multiline_and_thread_safety():
+    query, mat = parse_msa(">q\nAC\nDE\n>h1\nA.\nDE\n")
+    assert query == "ACDE"
+    assert mat.shape == (2, 4)
+    assert mat[1, 1] == b"-"
 
-    query, msa = load_msa(msa_path)
-    assert len(query) == 286, f"TEM-1 query should be 286 residues, got {len(query)}"
-    assert msa.ndim == 2, "MSA array should be 2D"
-    assert msa.shape[1] == 286, "MSA width should match query length"
+    uploads = [">one\nACDE", ">two\nEDCA"]
+    with ThreadPoolExecutor(2) as pool:
+        assert [q for q, _ in pool.map(parse_msa, uploads)] == ["ACDE", "EDCA"]
 
+
+def test_parse_msa_rejects_ragged_and_non_ascii():
+    with pytest.raises(ValueError, match="same nonzero width"):
+        parse_msa(">one\nAAA\n>two\nA")
+    with pytest.raises(ValueError, match="FASTA header"):
+        parse_msa("ACDE\n")
+    with pytest.raises(ValueError, match="ASCII"):
+        parse_msa(">q\nACDÉ\n>h\nACDÉ\n")
+
+
+def test_frequencies_evo_and_entropy():
+    _, msa = parse_msa(">q\nAA\n>h1\nAA\n>h2\nAC\n")
     freq = frequencies(msa)
-    assert freq.shape == (286, 20), f"Frequency matrix should be (286, 20), got {freq.shape}"
-    col_sums = freq.sum(axis=1)
-    # Pseudocount regularization sums to close to 1.0
-    assert np.all(col_sums > 0.85) and np.all(col_sums < 1.05), "Frequencies should sum near 1.0 per column"
+    assert freq.shape == (2, 20)
+    assert np.allclose(freq.sum(axis=1), 1.0)
+    # Position 0 is purely A -> A->C should be negative; position 1 has A and C
+    scores = evo_scores(freq, [0, 1], ["A", "A"], ["C", "C"])
+    assert scores[0] < scores[1]
+    ent = site_entropy(freq)
+    assert ent[0] < ent[1]
 
 
-def test_compute_neff_reweighting():
-    """Verify sequence-reweighting logic on controlled synthetic sequences."""
-    # 2 identical sequences + 1 completely different sequence
-    # Identical pair get weight 0.5 each (sum = 1.0), distinct sequence gets weight 1.0 -> total Neff = 2.0
+def test_neff_reweighting_gap_awareness_and_large_identical():
+    # 2 identical + 1 distinct -> exact Neff = 2.0
     seqs = np.array([list("ACDEF"), list("ACDEF"), list("VWYYY")], dtype="S1")
-    neff = compute_neff(seqs, theta=0.8)
-    assert np.isclose(neff, 2.0), f"Expected Neff=2.0 for 2 identical + 1 distinct seqs, got {neff}"
+    neff, exact = estimate_neff(seqs, theta=0.8)
+    assert exact is True
+    assert np.isclose(neff, 2.0)
 
-    # 4 completely distinct sequences
-    distinct_seqs = np.array([
-        list("AAAAA"),
-        list("CCCCC"),
-        list("EEEEE"),
-        list("GGGGG"),
-    ], dtype="S1")
-    neff_distinct = compute_neff(distinct_seqs, theta=0.8)
-    assert np.isclose(neff_distinct, 4.0), f"Expected Neff=4.0 for 4 distinct seqs, got {neff_distinct}"
+    # Gap-gap (- == -) must NOT count as sequence identity
+    gapped = np.array([list("A----"), list("C----")], dtype="S1")
+    assert np.isclose(compute_neff(gapped, theta=0.8), 2.0)
 
+    # 3,000 identical sequences -> exact Neff = 1.0 (not overestimated!)
+    _, identical = parse_msa(">one\nACDE\n" * 3000)
+    neff_id, exact_id = estimate_neff(identical, theta=0.8)
+    assert exact_id is True
+    assert np.isclose(neff_id, 1.0)
 
-@pytest.mark.integration
-def test_reference_neff_l():
-    """Verify that reference Neff/L for BLAT_ECOLX matches ProteinGym benchmark within tolerance."""
-    ref = load_reference()
-    if "BLAT_ECOLX_Stiffler_2015" in ref.index:
-        ref_neff_l = float(ref.loc["BLAT_ECOLX_Stiffler_2015"].MSA_Neff_L)
-        expected = 177.98
-        # Tolerance within ±5%
-        assert abs(ref_neff_l - expected) / expected < 0.05, f"Reference Neff/L {ref_neff_l} deviated from {expected}"
+    # > max_exact distinct rows returns a valid lower bound with exact=False
+    rng = np.random.default_rng(0)
+    aa_bytes = np.array(list("ACDEFGHIKLMNPQRSTVWY"), dtype="S1")
+    large = aa_bytes[rng.integers(0, 20, size=(200, 12))]
+    neff_lb, is_exact = estimate_neff(large, theta=0.8, max_exact=50)
+    assert is_exact is False
+    assert 1.0 <= neff_lb <= 50.0

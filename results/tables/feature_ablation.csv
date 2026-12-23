@@ -1,0 +1,13 @@
+model,dropped,mean_spearman,delta
+Ridge Full (35M),none (full model),0.4615,0.0
+Ridge Full (35M),evo,0.446,-0.0155
+Ridge Full (35M),entropy,0.4605,-0.0009
+Ridge Full (35M),blosum,0.4468,-0.0146
+Ridge Full (35M),rsa,0.3912,-0.0703
+Ridge Full (35M),esm,0.4595,-0.002
+Ridge Full (650M),none (full model),0.496,0.0
+Ridge Full (650M),evo,0.4918,-0.0042
+Ridge Full (650M),entropy,0.4961,0.0001
+Ridge Full (650M),blosum,0.4909,-0.0052
+Ridge Full (650M),rsa,0.4617,-0.0343
+Ridge Full (650M),esm,0.4595,-0.0366

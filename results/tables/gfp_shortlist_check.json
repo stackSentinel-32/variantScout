@@ -1,0 +1,70 @@
+{
+  "manifest": {
+    "schema": 2,
+    "training": [
+      "CALM1_HUMAN_Weile_2017",
+      "TPMT_HUMAN_Matreyek_2018"
+    ],
+    "held_out": "GFP_AEQVI_Sarkisyan_2016",
+    "reference_column": "ESM2_35M",
+    "features": [
+      "evo",
+      "entropy",
+      "blosum",
+      "rsa",
+      "esm"
+    ],
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "biopython": "1.88"
+    },
+    "inputs": {
+      "data/raw/DMS_substitutions.csv": "a8f498011532a74aa9fe556a50555a75e928c5837d19c06a87592ae04049b308",
+      "data/raw/dms/DMS_ProteinGym_substitutions/CALM1_HUMAN_Weile_2017.csv": "cadc19e35beab1051c08e2961f0d8b9e97f5c5c3cd627a73ebffd0ebeabbcf5d",
+      "data/raw/msa/DMS_msa_files/CALM1_HUMAN_full_11-26-2021_b03.a2m": "ee5a63785f3d3414c241afd3a3d233956959d553c3ff1185665ad8383afa3d59",
+      "data/raw/structures/ProteinGym_AF2_structures/CALM1_HUMAN.pdb": "ab364048a14bf8edfc7570c3d0ecc2fe3ac7c9691d0eadeaa5774f7c185b8875",
+      "data/raw/zero_shot/CALM1_HUMAN_Weile_2017.csv": "5082458815fd6cdb75d1f7beefc9bd54c61b7759ee8ce46f390f2fd733408ff5",
+      "data/raw/dms/DMS_ProteinGym_substitutions/TPMT_HUMAN_Matreyek_2018.csv": "bafd9deb8ccc5e0454b7222f0dcb03e4facc1ad949177a65292bded268084d39",
+      "data/raw/msa/DMS_msa_files/TPMT_HUMAN_full_11-26-2021_b03.a2m": "a04d82fc1ebfe11ebdc26a5ffa12922adb18ebfd77f879a05178919def947e43",
+      "data/raw/structures/ProteinGym_AF2_structures/TPMT_HUMAN.pdb": "7227ab60c7d4d72e7b06025e51f740c823fd85ca1ec0ef35aac519ceff455702",
+      "data/raw/zero_shot/TPMT_HUMAN_Matreyek_2018.csv": "71a9b599bde4b90cc8318107b9d8e27ee406d5ee146c3eb2ea7c5e5ab480903b",
+      "data/raw/dms/DMS_ProteinGym_substitutions/GFP_AEQVI_Sarkisyan_2016.csv": "05b97d36a23363331b271edc56f1496b9a539109fd006e65532f91e9903a0838",
+      "data/raw/msa/DMS_msa_files/GFP_AEQVI_full_04-29-2022_b08.a2m": "caf7b7da575b832f5829deac1ceee69ea0098b3660d8eea0c49b01405bb9b8f8",
+      "data/raw/structures/ProteinGym_AF2_structures/GFP_AEQVI.pdb": "70bf9c39c1cc353d330fb37aba49d448caf03693b35196f3adc7375ef434fcc5",
+      "data/raw/zero_shot/GFP_AEQVI_Sarkisyan_2016.csv": "112f862df40720855e1d6df902b0797f14b52e1ca97192fc441ccbd3b8bc80b9",
+      "src/variantscout/__init__.py": "b2d19b6f4756d92213134d9dbc32c454ee8a851cf1934e5f98d71accac00009e",
+      "src/variantscout/cache_io.py": "eabdc110843418e79b4fd2958f0ce0b036a317dca3760b845545243198f63554",
+      "src/variantscout/data.py": "d17bb01e49e7d5ed5e9631a472f51211173f95d49ead5952c218b82994ddb876",
+      "src/variantscout/esm.py": "559f10342077d752d940cc3d060cd16a83cfddcc316aaa0423e9501fcd340656",
+      "src/variantscout/figures.py": "f81fcb71e8f6a906b0775193837ff9afec1a55538f9cd76b77b701f8243b32d3",
+      "src/variantscout/msa.py": "6c30f4d6272c7d4ed11e2710f47f8b56d1198a2b9b336401e1d77d97ceadb56d",
+      "src/variantscout/pipeline.py": "c3c4c7206ab4ecdc9926793717ad310a6f201a9a3673a4e8e55e6a8fec926025",
+      "src/variantscout/scoring.py": "86d436e6eb47e21ea223b0409ef63af374978addb7adb6f24dfbf9bed3edeb7c",
+      "src/variantscout/structure.py": "46a3a5943f6aebcc1d697de8576c56eb8e579bfadbb0f8f03cfcdbfdf4b69339"
+    }
+  },
+  "result": {
+    "measured": 1084,
+    "eligible": 1051,
+    "picks": 20,
+    "functional_hits": 20,
+    "top_decile_hits": 5,
+    "precision": {
+      "DMS_score_bin": 1.0,
+      "top_decile": 0.25
+    },
+    "random_draws": 2000,
+    "random_precision": {
+      "DMS_score_bin": 0.9159000000000116,
+      "top_decile": 0.09692500000000005
+    },
+    "random_monte_carlo_se": {
+      "DMS_score_bin": 0.0013718731785442168,
+      "top_decile": 0.001475037306317208
+    }
+  },
+  "result_sha256": "ab2e7ad70a9bb512a3c6ded73de4e28e542a9be691d7eb1b42de1ef35e770446"
+}

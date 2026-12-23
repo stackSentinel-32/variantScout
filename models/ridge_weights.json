@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "models": {
+    "full_35m": {
+      "name": "Ridge Full (ESM-2 35M)",
+      "features": [
+        "evo",
+        "entropy",
+        "blosum",
+        "rsa",
+        "esm"
+      ],
+      "coef": [
+        0.1459567564259004,
+        0.03658243751639773,
+        0.1196780502669181,
+        0.29549056617308445,
+        0.09710338580301457
+      ],
+      "intercept": 0.15263352165556893
+    },
+    "fallback_35m": {
+      "name": "Ridge Fallback (ESM-2 35M)",
+      "features": [
+        "blosum",
+        "rsa",
+        "esm"
+      ],
+      "coef": [
+        0.14480964841824198,
+        0.32440839448314995,
+        0.18743246227590452
+      ],
+      "intercept": 0.17171875867789654
+    },
+    "full_650m": {
+      "name": "Ridge Full (ESM-2 650M)",
+      "features": [
+        "evo",
+        "entropy",
+        "blosum",
+        "rsa",
+        "esm"
+      ],
+      "coef": [
+        0.08528149492146384,
+        0.03099697376739702,
+        0.07716863317037034,
+        0.23587715625497283,
+        0.2597921795002302
+      ],
+      "intercept": 0.15548163090724254
+    },
+    "fallback_650m": {
+      "name": "Ridge Fallback (ESM-2 650M)",
+      "features": [
+        "blosum",
+        "rsa",
+        "esm"
+      ],
+      "coef": [
+        0.0878845557985199,
+        0.24932164596270023,
+        0.31389487045287706
+      ],
+      "intercept": 0.17449418649758464
+    }
+  },
+  "training_cohort": {
+    "assays": [
+      "BLAT_ECOLX_Stiffler_2015",
+      "DYR_ECOLI_Thompson_2019",
+      "KKA2_KLEPN_Melnikov_2014",
+      "AMIE_PSEAE_Wrenbeck_2017",
+      "PTEN_HUMAN_Mighell_2018",
+      "TPMT_HUMAN_Matreyek_2018",
+      "R1AB_SARS2_Flynn_2022",
+      "TPK1_HUMAN_Weile_2017",
+      "RNC_ECOLI_Weeks_2023",
+      "OXDA_RHOTO_Vanella_2023_activity",
+      "GFP_AEQVI_Sarkisyan_2016",
+      "P53_HUMAN_Kotler_2018",
+      "MK01_HUMAN_Brenan_2016",
+      "UBC9_HUMAN_Weile_2017",
+      "ADRB2_HUMAN_Jones_2020",
+      "RASH_HUMAN_Bandaru_2017",
+      "SUMO1_HUMAN_Weile_2017",
+      "CCDB_ECOLI_Tripathi_2016",
+      "CALM1_HUMAN_Weile_2017",
+      "IF1_ECOLI_Kelsic_2016"
+    ],
+    "uniprot_accessions": {
+      "BLAT_ECOLX": "P62593",
+      "DYR_ECOLI": "P0ABQ4",
+      "KKA2_KLEPN": "P00552",
+      "AMIE_PSEAE": "P11436",
+      "PTEN_HUMAN": "P60484",
+      "TPMT_HUMAN": "P51580",
+      "R1AB_SARS2": "P0DTD1",
+      "TPK1_HUMAN": "Q9H3S4",
+      "RNC_ECOLI": "P0A7Y0",
+      "OXDA_RHOTO": "P80324",
+      "GFP_AEQVI": "P42212",
+      "P53_HUMAN": "P04637",
+      "MK01_HUMAN": "P28482",
+      "UBC9_HUMAN": "P63279",
+      "ADRB2_HUMAN": "P07550",
+      "RASH_HUMAN": "P01112",
+      "SUMO1_HUMAN": "P63165",
+      "CCDB_ECOLI": "P62554",
+      "CALM1_HUMAN": "P0DP23",
+      "IF1_ECOLI": "P69222"
+    }
+  },
+  "metadata": {
+    "trained_utc": "2026-12-23T11:31:28Z",
+    "alpha": 1.0,
+    "normalization": "within_assay_percentile_rank",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1"
+    }
+  }
+}

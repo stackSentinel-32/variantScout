@@ -1,0 +1,16 @@
+model,category,proteins,mean_spearman,median_spearman,ci_lower,ci_upper
+Ridge Full (650M),VariantScout (LOO CV),20,0.496,0.4945,0.4289,0.5611
+Ridge Fallback (650M),VariantScout (LOO CV),20,0.4895,0.4944,0.4209,0.5569
+EVE,ProteinGym Zero-Shot,20,0.4786,0.4982,0.4245,0.5315
+GEMME,ProteinGym Zero-Shot,20,0.4758,0.496,0.4234,0.5279
+LightGBM Full (35M),VariantScout (LOO CV),20,0.4632,0.5171,0.402,0.521
+Ridge Full (35M),VariantScout (LOO CV),20,0.4615,0.5184,0.3967,0.5235
+ESM2_3B,ProteinGym Zero-Shot,20,0.4549,0.5016,0.3805,0.5263
+ESM2_650M,ProteinGym Zero-Shot,20,0.4519,0.5034,0.3742,0.5246
+Tranception L,ProteinGym Zero-Shot,20,0.438,0.4442,0.3871,0.4902
+Ridge Fallback (35M),VariantScout (LOO CV),20,0.433,0.4453,0.368,0.4972
+ESM2_150M,ProteinGym Zero-Shot,20,0.4167,0.4682,0.3396,0.4878
+MSA Transformer,ProteinGym Zero-Shot,20,0.4136,0.4578,0.3407,0.4811
+Site-Independent MSA,ProteinGym Zero-Shot,20,0.366,0.3715,0.308,0.4238
+ESM2_35M (ProteinGym ref),ProteinGym Zero-Shot,20,0.294,0.3049,0.2127,0.3805
+ESM2_8M,ProteinGym Zero-Shot,20,0.1769,0.1654,0.1165,0.243

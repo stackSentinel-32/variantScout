@@ -1,0 +1,1 @@
+"""VariantScout Streamlit web application."""
